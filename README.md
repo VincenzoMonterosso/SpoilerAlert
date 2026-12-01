@@ -11,7 +11,7 @@
 - Clerk
 
 #### Backend / API
-- Node + Express
+- Node.js + Express
 - Postman for testing endpoints
 
 #### Database

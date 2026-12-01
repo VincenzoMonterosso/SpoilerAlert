@@ -1,0 +1,38 @@
+import { useState } from 'react'
+import { Routes, Route, Link, NavLink } from 'react-router'
+import { mockItems } from './data.js'
+import Home from './pages/Home.jsx'
+import Pantry from './pages/Pantry.jsx'
+import AddItem from './pages/AddItem.jsx'
+import NotFound from './pages/NotFound.jsx'
+
+export default function App() {
+  const [items, setItems] = useState(mockItems)
+
+  function addItem(item) {
+    setItems([...items, { ...item, id: Date.now() }])
+  }
+
+  function removeItem(id) {
+    setItems(items.filter((item) => item.id !== id))
+  }
+
+  return (
+    <>
+      <header className="header">
+        <Link to="/" className="logo">Spoiler <span>Alert</span></Link>
+        <nav className="nav">
+          <NavLink to="/pantry">Pantry</NavLink>
+        </nav>
+      </header>
+      <main className="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/pantry" element={<Pantry items={items} onRemove={removeItem} />} />
+          <Route path="/add" element={<AddItem onAdd={addItem} />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </>
+  )
+}
