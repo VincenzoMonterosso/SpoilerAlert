@@ -23,3 +23,10 @@
 #### Email Alerts
 - Resend: sends expiration reminder emails
 - node-cron: daily job that finds items about to expire
+
+#### Backend Tables
+
+##### Table 1: User
+Columns: id (string), email (string), createdAt (DateTime)
+##### Table 2: Item
+Columns: id (int), userid (string), name (string), barcode (string), quantity (int), expiration (Date), notified (DateTime), createdAt (DateTime)
