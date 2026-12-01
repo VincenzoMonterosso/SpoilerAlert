@@ -4,8 +4,8 @@ import Scanner from '../components/Scanner.jsx'
 
 export default function AddItem({ onAdd }) {
   const navigate = useNavigate()
+  const [mode, setMode] = useState('search')
   const [form, setForm] = useState({ name: '', barcode: '', expires: '', quantity: 1 })
-  const [scanning, setScanning] = useState(false)
 
   function update(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -21,24 +21,21 @@ export default function AddItem({ onAdd }) {
     <section>
       <h1>Add item</h1>
       <form className="form" onSubmit={submit}>
-        <label>
-          <span className="label">Name</span>
-          <input name="name" value={form.name} onChange={update} required />
-        </label>
-        <label>
-          <span className="label">Barcode</span>
-          <div className="row">
-            <input name="barcode" value={form.barcode} onChange={update} />
-            <button type="button" className="btn btn-ghost" onClick={() => setScanning(true)}>
-              Scan
-            </button>
-          </div>
-        </label>
-        {scanning && (
-          <Scanner
-            onScan={(code) => setForm({ ...form, barcode: code })}
-            onClose={() => setScanning(false)}
-          />
+        <div className="tabs">
+          <button type="button" className={mode === 'search' ? 'active' : ''} onClick={() => setMode('search')}>
+            Search by name
+          </button>
+          <button type="button" className={mode === 'scan' ? 'active' : ''} onClick={() => setMode('scan')}>
+            Scan barcode
+          </button>
+        </div>
+        {mode === 'search' ? (
+          <label>
+            <span className="label">Item name</span>
+            <input name="name" placeholder="e.g. Greek yogurt" value={form.name} onChange={update} required />
+          </label>
+        ) : (
+          <Scanner onScan={(product) => setForm({ ...form, ...product })} />
         )}
         <label>
           <span className="label">Expiration date</span>
@@ -48,7 +45,7 @@ export default function AddItem({ onAdd }) {
           <span className="label">Quantity</span>
           <input type="number" name="quantity" min="1" value={form.quantity} onChange={update} />
         </label>
-        <button className="btn">Save item</button>
+        <button className="btn" disabled={!form.name}>Save item</button>
       </form>
     </section>
   )
