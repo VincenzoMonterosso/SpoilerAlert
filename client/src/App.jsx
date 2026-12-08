@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Routes, Route, Link, NavLink } from 'react-router'
+import { Show, SignInButton, UserButton } from '@clerk/react'
 import { mockItems } from './data.js'
 import Home from './pages/Home.jsx'
 import Pantry from './pages/Pantry.jsx'
@@ -23,7 +24,14 @@ export default function App() {
         <Link to="/" className="logo">Spoiler <span>Alert</span></Link>
         <nav className="nav">
           <NavLink to="/pantry">Pantry</NavLink>
-          <span className="user">User123</span>
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <button className="user">Sign in</button>
+            </SignInButton>
+          </Show>
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
         </nav>
       </header>
       <main className="main">

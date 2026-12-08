@@ -99,8 +99,10 @@ h2 {
   padding: 0.6rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: 999px;
+  background: none;
   color: var(--ink);
-  font-weight: 500;
+  font: 500 0.95rem var(--font);
+  cursor: pointer;
 }
 
 .main {
