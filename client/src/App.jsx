@@ -23,16 +23,24 @@ export default function App() {
         <Link to="/" className="logo">Spoiler <span>Alert</span></Link>
         <nav className="nav">
           <NavLink to="/pantry">Pantry</NavLink>
+          <span className="user">User123</span>
         </nav>
       </header>
       <main className="main">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home items={items} onRemove={removeItem} />} />
           <Route path="/pantry" element={<Pantry items={items} onRemove={removeItem} />} />
           <Route path="/add" element={<AddItem onAdd={addItem} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
+      <footer className="footer">
+        <Link to="/" className="logo">Spoiler <span>Alert</span></Link>
+        <div className="footer-row label">
+          <p>© 2026 Spoiler Alert</p>
+          <p>Made for everyday kitchens.</p>
+        </div>
+      </footer>
     </>
   )
 }
