@@ -5,15 +5,15 @@ import Scanner from '../components/Scanner.jsx'
 export default function AddItem({ onAdd }) {
   const navigate = useNavigate()
   const [mode, setMode] = useState('search')
-  const [form, setForm] = useState({ name: '', barcode: '', expires: '', quantity: 1 })
+  const [form, setForm] = useState({ name: '', barcode: '', expiration: '', quantity: 1 })
 
   function update(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault()
-    onAdd({ ...form, quantity: Number(form.quantity) })
+    await onAdd({ ...form, quantity: Number(form.quantity) })
     navigate('/pantry')
   }
 
@@ -39,7 +39,7 @@ export default function AddItem({ onAdd }) {
         )}
         <label>
           <span className="label">Expiration date</span>
-          <input type="date" name="expires" value={form.expires} onChange={update} required />
+          <input type="date" name="expiration" value={form.expiration} onChange={update} required />
         </label>
         <label>
           <span className="label">Quantity</span>

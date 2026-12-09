@@ -1,7 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Routes, Route, Link, NavLink } from 'react-router'
-import { Show, SignInButton, UserButton, RedirectToSignIn } from '@clerk/react'
-import { mockItems } from './data.js'
+import { Show, SignInButton, UserButton, RedirectToSignIn, useAuth } from '@clerk/react'
 import Home from './pages/Home.jsx'
 import Pantry from './pages/Pantry.jsx'
 import AddItem from './pages/AddItem.jsx'
@@ -16,13 +15,26 @@ function Protected({ children }) {
 }
 
 export default function App() {
-  const [items, setItems] = useState(mockItems)
+  const { isSignedIn } = useAuth()
+  const [items, setItems] = useState([])
 
-  function addItem(item) {
-    setItems([...items, { ...item, id: Date.now() }])
+  useEffect(() => {
+    if (isSignedIn) {
+      fetch('/items').then((res) => res.json()).then(setItems)
+    }
+  }, [isSignedIn])
+
+  async function addItem(item) {
+    const res = await fetch('/items', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(item),
+    })
+    setItems([...items, await res.json()])
   }
 
-  function removeItem(id) {
+  async function removeItem(id) {
+    await fetch(`/items/${id}`, { method: 'DELETE' })
     setItems(items.filter((item) => item.id !== id))
   }
 
@@ -44,7 +56,7 @@ export default function App() {
       </header>
       <main className="main">
         <Routes>
-          <Route path="/" element={<Home items={items} onRemove={removeItem} />} />
+          <Route path="/" element={<Home />} />
           <Route path="/pantry" element={<Protected><Pantry items={items} onRemove={removeItem} /></Protected>} />
           <Route path="/add" element={<Protected><AddItem onAdd={addItem} /></Protected>} />
           <Route path="*" element={<NotFound />} />

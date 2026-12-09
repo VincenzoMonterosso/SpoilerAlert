@@ -7,15 +7,17 @@ function badgeText(days) {
 }
 
 export default function ItemCard({ item, onRemove }) {
-  const days = daysLeft(item.expires)
+  const days = daysLeft(item.expiration)
   return (
     <li className="card">
       <span className={`badge ${status(days)}`}>{badgeText(days)}</span>
       <h2>{item.name}</h2>
-      <p className="label">Qty {item.quantity} · {item.expires}</p>
-      <button className="btn btn-ghost btn-small" onClick={() => onRemove(item.id)}>
-        Remove
-      </button>
+      <p className="label">Qty {item.quantity} · {item.expiration.slice(0, 10)}</p>
+      {onRemove && (
+        <button className="btn btn-ghost btn-small" onClick={() => onRemove(item.id)}>
+          Remove
+        </button>
+      )}
     </li>
   )
 }

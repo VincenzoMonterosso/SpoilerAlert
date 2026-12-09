@@ -1,8 +1,9 @@
 import { Link } from 'react-router'
 import ItemCard from '../components/ItemCard.jsx'
+import { sampleItems } from '../data.js'
 
-export default function Home({ items, onRemove }) {
-  const soonest = [...items].sort((a, b) => a.expires.localeCompare(b.expires)).slice(0, 4)
+export default function Home() {
+  const sorted = [...sampleItems].sort((a, b) => a.expiration.localeCompare(b.expiration))
 
   return (
     <section className="hero">
@@ -15,11 +16,11 @@ export default function Home({ items, onRemove }) {
       <div className="preview">
         <div className="preview-head">
           <h2>Pantry</h2>
-          <p className="label">{items.length} items</p>
+          <p className="label">{sampleItems.length} items</p>
         </div>
         <ul className="grid">
-          {soonest.map((item) => (
-            <ItemCard key={item.id} item={item} onRemove={onRemove} />
+          {sorted.map((item) => (
+            <ItemCard key={item.id} item={item} />
           ))}
         </ul>
         <p className="label">A little clarity before your next meal.</p>

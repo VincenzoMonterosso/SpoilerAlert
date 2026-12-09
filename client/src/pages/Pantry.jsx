@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import ItemCard from '../components/ItemCard.jsx'
 
 export default function Pantry({ items, onRemove }) {
-  const sorted = [...items].sort((a, b) => a.expires.localeCompare(b.expires))
+  const sorted = [...items].sort((a, b) => a.expiration.localeCompare(b.expiration))
 
   return (
     <section>
