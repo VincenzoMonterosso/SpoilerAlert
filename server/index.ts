@@ -1,6 +1,8 @@
 import express from "express";
 import { clerkMiddleware, getAuth, clerkClient } from "@clerk/express";
+import cron from "node-cron";
 import { prisma } from "./lib/prisma";
+import { sendAlerts } from "./alerts";
 
 const app = express();
 app.use(express.json());
@@ -68,5 +70,7 @@ app.delete("/items/:id", async (req, res) => {
   }
   res.status(204).end();
 });
+
+cron.schedule("0 8 * * *", sendAlerts);
 
 app.listen(3000, () => console.log("Listening on http://localhost:3000"));
