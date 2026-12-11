@@ -356,6 +356,15 @@ h2 {
 .scanner {
   background: var(--orange-soft);
   border-radius: var(--radius);
-  padding: 3rem 1.5rem;
+  overflow: hidden;
   text-align: center;
+}
+
+.scanner p {
+  padding: 3rem 1.5rem;
+}
+
+.scanner video {
+  display: block;
+  width: 100%;
 }

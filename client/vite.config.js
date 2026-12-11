@@ -5,6 +5,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    proxy: { '/items': 'http://localhost:3000' },
+    proxy: {
+      '/items': 'http://localhost:3000',
+      '/products': 'http://localhost:3000',
+    },
   },
 })

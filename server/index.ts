@@ -6,6 +6,23 @@ const app = express();
 app.use(express.json());
 app.use(clerkMiddleware());
 
+app.get("/products/:barcode", async (req, res) => {
+  const { barcode } = req.params;
+  // The weird looking regex below just makes sure that the barcode is only made up only of digits
+  if (!/^\d+$/.test(barcode)) {
+    return res.status(400).json({ error: "invalid barcode" });
+  }
+  const response = await fetch(
+    `https://world.openfoodfacts.org/api/v2/product/${barcode}?fields=product_name`,
+    { headers: { "User-Agent": "SpoilerAlert/1.0" } },
+  );
+  const data = await response.json();
+  if (!data.product?.product_name) {
+    return res.status(404).json({ error: "product not found" });
+  }
+  res.json({ name: data.product.product_name });
+});
+
 app.use("/items", (req, res, next) => {
   const { userId } = getAuth(req);
   if (!userId) {
