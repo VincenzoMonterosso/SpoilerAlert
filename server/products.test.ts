@@ -2,6 +2,10 @@ import request from "supertest";
 import { describe, it, expect, vi } from "vitest";
 import { app } from "./app";
 
+vi.mock("@clerk/express", () => ({
+  clerkMiddleware: () => (_req: unknown, _res: unknown, next: () => void) => next(),
+}));
+
 function openFoodFactsReturns(data: object) {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ json: async () => data }));
 }
