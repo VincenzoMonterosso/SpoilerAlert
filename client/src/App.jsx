@@ -17,25 +17,42 @@ function Protected({ children }) {
 export default function App() {
   const { isSignedIn } = useAuth()
   const [items, setItems] = useState([])
+  const [error, setError] = useState('')
+
+  async function request(message, path, options) {
+    try {
+      const res = await fetch(path, options)
+      if (!res.ok) throw new Error()
+      setError('')
+      return res.status === 204 || res.json()
+    } catch {
+      setError(message)
+    }
+  }
 
   useEffect(() => {
     if (isSignedIn) {
-      fetch('/items').then((res) => res.json()).then(setItems)
+      fetch('/items')
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then(setItems)
+        .catch(() => setError("Couldn't load your pantry."))
     }
   }, [isSignedIn])
 
   async function addItem(item) {
-    const res = await fetch('/items', {
+    const saved = await request("Couldn't save the item.", '/items', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(item),
     })
-    setItems([...items, await res.json()])
+    if (saved) setItems([...items, saved])
+    return saved
   }
 
   async function removeItem(id) {
-    await fetch(`/items/${id}`, { method: 'DELETE' })
-    setItems(items.filter((item) => item.id !== id))
+    if (await request("Couldn't remove the item.", `/items/${id}`, { method: 'DELETE' })) {
+      setItems(items.filter((item) => item.id !== id))
+    }
   }
 
   return (
@@ -55,6 +72,7 @@ export default function App() {
         </nav>
       </header>
       <main className="main">
+        {error && <p className="error">{error} Please try again.</p>}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/pantry" element={<Protected><Pantry items={items} onRemove={removeItem} /></Protected>} />

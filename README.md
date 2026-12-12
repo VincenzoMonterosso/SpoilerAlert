@@ -89,5 +89,6 @@ Then open http://localhost:5173
 #### Useful commands
 - `npm run alerts` (in `server/`): send expiration emails now instead of waiting for 8am
 - `npx prisma studio` (in `server/`): browse the database
+- `npm test` (in `client/` or `server/`): run the tests
 
 Resend's test mode only delivers to the email address on your Resend account.

@@ -13,8 +13,8 @@ export default function AddItem({ onAdd }) {
   }
 
   const scan = useCallback(async (barcode) => {
-    const res = await fetch(`/products/${barcode}`)
-    const name = res.ok ? (await res.json()).name : ''
+    const res = await fetch(`/products/${barcode}`).catch(() => null)
+    const name = res?.ok ? (await res.json()).name : ''
     setForm((form) => ({ ...form, barcode, name }))
     setNote(name ? `Found barcode ${barcode}` : `Barcode ${barcode} not found, type the name`)
     setMode('search')
@@ -22,8 +22,9 @@ export default function AddItem({ onAdd }) {
 
   async function submit(e) {
     e.preventDefault()
-    await onAdd({ ...form, quantity: Number(form.quantity) })
-    navigate('/pantry')
+    if (await onAdd({ ...form, quantity: Number(form.quantity) })) {
+      navigate('/pantry')
+    }
   }
 
   return (
