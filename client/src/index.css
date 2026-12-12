@@ -376,3 +376,8 @@ h2 {
   padding: 0.75rem 1rem;
   margin-bottom: 1.5rem;
 }
+
+.card .form {
+  gap: 0.5rem;
+  width: 100%;
+}

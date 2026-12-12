@@ -6,7 +6,7 @@ const { getAuth, getUser, prisma } = vi.hoisted(() => ({
   getAuth: vi.fn(),
   getUser: vi.fn(),
   prisma: {
-    item: { findMany: vi.fn(), create: vi.fn(), deleteMany: vi.fn() },
+    item: { findMany: vi.fn(), create: vi.fn(), updateMany: vi.fn(), deleteMany: vi.fn() },
     user: { findUnique: vi.fn(), create: vi.fn() },
   },
 }));
@@ -66,6 +66,24 @@ describe("POST /items", () => {
     expect(res.status).toBe(201);
     expect(getUser).not.toHaveBeenCalled();
     expect(prisma.user.create).not.toHaveBeenCalled();
+  });
+});
+
+describe("PATCH /items/:id", () => {
+  it("updates the user's own item and re-arms the alert for a new date", async () => {
+    prisma.item.updateMany.mockResolvedValue({ count: 1 });
+    const res = await request(app).patch("/items/1").send({ quantity: 2, expiration: "2026-12-20" });
+    expect(res.status).toBe(204);
+    expect(prisma.item.updateMany).toHaveBeenCalledWith({
+      where: { id: 1, userId: "user_a" },
+      data: { quantity: 2, expiration: new Date("2026-12-20"), notified: null },
+    });
+  });
+
+  it("returns 404 for another user's item", async () => {
+    prisma.item.updateMany.mockResolvedValue({ count: 0 });
+    const res = await request(app).patch("/items/99").send({ quantity: 2 });
+    expect(res.status).toBe(404);
   });
 });
 

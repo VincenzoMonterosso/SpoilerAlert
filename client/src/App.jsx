@@ -49,6 +49,16 @@ export default function App() {
     return saved
   }
 
+  async function editItem(id, changes) {
+    const ok = await request("Couldn't update the item.", `/items/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(changes),
+    })
+    if (ok) setItems(items.map((item) => (item.id === id ? { ...item, ...changes } : item)))
+    return ok
+  }
+
   async function removeItem(id) {
     if (await request("Couldn't remove the item.", `/items/${id}`, { method: 'DELETE' })) {
       setItems(items.filter((item) => item.id !== id))
@@ -75,7 +85,7 @@ export default function App() {
         {error && <p className="error">{error} Please try again.</p>}
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/pantry" element={<Protected><Pantry items={items} onRemove={removeItem} /></Protected>} />
+          <Route path="/pantry" element={<Protected><Pantry items={items} onEdit={editItem} onRemove={removeItem} /></Protected>} />
           <Route path="/add" element={<Protected><AddItem onAdd={addItem} /></Protected>} />
           <Route path="*" element={<NotFound />} />
         </Routes>

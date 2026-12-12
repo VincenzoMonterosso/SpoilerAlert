@@ -59,6 +59,18 @@ app.post("/items", async (req, res) => {
   res.status(201).json(item);
 });
 
+app.patch("/items/:id", async (req, res) => {
+  const { name, quantity, expiration } = req.body;
+  const { count } = await prisma.item.updateMany({
+    where: { id: Number(req.params.id), userId: res.locals.userId },
+    data: { name, quantity, ...(expiration && { expiration: new Date(expiration), notified: null }) },
+  });
+  if (count === 0) {
+    return res.status(404).json({ error: "item not found" });
+  }
+  res.status(204).end();
+});
+
 app.delete("/items/:id", async (req, res) => {
   const { count } = await prisma.item.deleteMany({
     where: { id: Number(req.params.id), userId: res.locals.userId },

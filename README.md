@@ -45,6 +45,7 @@ Columns: id (int), userId (string), name (string), barcode (string), quantity (i
 |---|---|---|
 | `GET /items` | Clerk | The user's items, soonest expiration first |
 | `POST /items` | Clerk | Add an item (`name`, `expiration`, optional `barcode`, `quantity`) |
+| `PATCH /items/:id` | Clerk | Update an item's name, quantity, or expiration |
 | `DELETE /items/:id` | Clerk | Remove one of the user's items |
 | `GET /products/:barcode` | None | Product name from Open Food Facts |
 
