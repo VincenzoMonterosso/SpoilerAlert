@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/(items|products)(.*)", "destination": "https://YOUR-RENDER-APP.onrender.com/$1$2" },
+    { "source": "/(items|products)(.*)", "destination": "https://spoileralert-7glt.onrender.com/$1$2" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
