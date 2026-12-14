@@ -9,7 +9,7 @@ jobs:
       run:
         working-directory: server
     env:
-      # Placeholder so Prisma can generate its client; tests never connect to a database
+      # Placeholder
       DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
     steps:
       - uses: actions/checkout@v7

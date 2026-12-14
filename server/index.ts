@@ -4,4 +4,5 @@ import { sendAlerts } from "./alerts";
 
 cron.schedule("0 8 * * *", sendAlerts);
 
-app.listen(3000, () => console.log("Listening on http://localhost:3000"));
+const port = process.env.PORT ?? 3000;
+app.listen(port, () => console.log(`Listening on port ${port}`));
